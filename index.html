@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipSpark - Viral Clips Instantly</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load FFmpeg.wasm from a CDN -->
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ========================
+         LANDING PAGE VIEW 
+    ========================= -->
+    <main id="landingView" class="view active">
+        <div class="container">
+            <header>
+                <h1>Make Viral Clips Instantly</h1>
+                <p>Free, forever. All processing happens right in your browser.</p>
+            </header>
+            <div class="input-area">
+                <input type="text" id="videoUrlInput" placeholder="Paste a video link (feature disabled in browser)...">
+                <p class="separator">OR</p>
+                <label for="videoFileInput" class="file-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    <span>Upload a Video File</span>
+                </label>
+                <input type="file" id="videoFileInput" accept="video/mp4,video/webm">
+            </div>
+            <div class="terms">
+                <input type="checkbox" id="termsCheckbox">
+                <label for="termsCheckbox">I confirm I own or have the rights to use this content.</label>
+            </div>
+            <button id="getStartedBtn" disabled>Get Started</button>
+            <p class="disclaimer">By using ClipSpark, you agree to respect copyright laws. We are not responsible for the content you process.</p>
+        </div>
+    </main>
+
+    <!-- ========================
+         EDITOR VIEW 
+    ========================= -->
+    <section id="editorView" class="view hidden">
+        <div class="editor-layout">
+            <div class="video-panel">
+                <div id="videoContainer" class="aspect-original">
+                    <video id="videoPlayer"></video>
+                </div>
+                <div id="timelineContainer">
+                    <!-- Thumbnails will be generated here -->
+                </div>
+                <div class="trim-controls">
+                     <label>Start: <input type="number" id="startTime" value="0" min="0" step="0.1">s</label>
+                     <label>End: <input type="number" id="endTime" value="10" min="0" step="0.1">s</label>
+                </div>
+            </div>
+            <div class="settings-panel">
+                <h3>Suggested Clips</h3>
+                <div id="suggestedClipsContainer" class="suggestions">
+                    <p>Analyzing audio for highlights...</p>
+                </div>
+
+                <h3>Aspect Ratio</h3>
+                <div class="presets">
+                    <button class="aspect-btn active" data-aspect="original">Original</button>
+                    <button class="aspect-btn" data-aspect="9:16">TikTok/Reels (9:16)</button>
+                    <button class="aspect-btn" data-aspect="1:1">Instagram (1:1)</button>
+                </div>
+                
+                <h3>Subtitles</h3>
+                <div class="subtitle-controls">
+                    <textarea id="subtitleText" placeholder="Add subtitles here, one line per break. Example:
+This is the first line.
+This is the second."></textarea>
+                </div>
+
+                <h3>Watermark</h3>
+                 <div class="watermark-controls">
+                    <input type="text" id="watermarkText" placeholder="Your @username">
+                </div>
+
+                <button id="exportBtn" class="export-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Export Clip
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================
+         PROGRESS VIEW 
+    ========================= -->
+    <section id="progressView" class="view hidden">
+        <div class="container">
+            <h2>Exporting Your Clip...</h2>
+            <p>This may take a few moments. Your browser is doing all the work!</p>
+            <progress id="progressBar" value="0" max="100"></progress>
+            <pre id="log" class="ffmpeg-log"></pre>
+            <div id="downloadArea" class="hidden">
+                <h3>Done!</h3>
+                <a id="downloadLink" class="download-button" download="clipspark_video.mp4">Download MP4</a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

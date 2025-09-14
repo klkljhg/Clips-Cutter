@@ -1,0 +1,234 @@
+:root {
+    --bg-color: #1a1a1a;
+    --surface-color: #2c2c2c;
+    --primary-color: #8a4fff;
+    --text-color: #e0e0e0;
+    --text-muted-color: #888;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.view.active {
+    display: block;
+}
+
+/* Landing Page Styles */
+#landingView h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+#landingView p {
+    font-size: 1.1rem;
+    color: var(--text-muted-color);
+    margin-bottom: 2rem;
+}
+
+.input-area {
+    width: 100%;
+    max-width: 500px;
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+#videoUrlInput {
+    width: 100%;
+    padding: 0.75rem;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+#videoUrlInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+.separator { color: var(--text-muted-color); margin: 1rem 0; }
+
+.file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #333;
+    border: 2px dashed #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.file-label:hover {
+    background-color: #3a3a3a;
+    border-color: var(--primary-color);
+}
+.file-label svg { width: 24px; height: 24px; margin-right: 0.5rem; }
+#videoFileInput { display: none; }
+
+.terms { margin: 1rem 0; display: flex; align-items: center; justify-content: center; }
+.terms input { margin-right: 0.5rem; }
+.terms label { color: var(--text-muted-color); font-size: 0.9rem; }
+
+button, .download-button, .export-button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    max-width: 500px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+button:disabled { background: #555; cursor: not-allowed; }
+button:not(:disabled):hover { background: #7b43e6; }
+.disclaimer { font-size: 0.8rem; color: #666; max-width: 500px; margin-top: 1rem; }
+
+/* Editor View Styles */
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+}
+.settings-panel h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #444;
+    padding-bottom: 0.5rem;
+}
+.settings-panel h3:first-child { margin-top: 0; }
+
+#videoContainer {
+    width: 100%;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+#videoContainer.aspect-original { aspect-ratio: 16 / 9; }
+#videoContainer.aspect-9-16 { aspect-ratio: 9 / 16; }
+#videoContainer.aspect-1-1 { aspect-ratio: 1 / 1; }
+
+#videoPlayer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 100%;
+}
+#videoContainer.aspect-9-16 #videoPlayer, 
+#videoContainer.aspect-1-1 #videoPlayer {
+    width: auto;
+    height: 100%;
+}
+/* For wide videos, we scale by width */
+@media (min-aspect-ratio: 1/1) {
+    #videoContainer.aspect-9-16 #videoPlayer,
+    #videoContainer.aspect-1-1 #videoPlayer {
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+#timelineContainer { display: flex; gap: 2px; overflow-x: auto; margin-top: 1rem; }
+.thumbnail { height: 50px; border: 1px solid #444; }
+
+.trim-controls { display: flex; gap: 1rem; margin-top: 1rem; justify-content: center; }
+.trim-controls input { width: 80px; background: #333; border: 1px solid #444; color: white; padding: 5px; border-radius: 4px;}
+
+.presets, .suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.presets button, .suggestions button {
+    background: var(--surface-color);
+    width: auto;
+    flex-grow: 1;
+}
+.presets button.active { background: var(--primary-color); }
+
+.subtitle-controls textarea, .watermark-controls input {
+    width: 100%;
+    background: #333;
+    border: 1px solid #444;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 4px;
+    min-height: 80px;
+    resize: vertical;
+}
+.watermark-controls input { min-height: auto; }
+.export-button svg { width: 20px; height: 20px; margin-right: 0.5rem; }
+
+/* Progress View Styles */
+#progressView h2 { margin-bottom: 1rem; }
+#progressView p { color: var(--text-muted-color); margin-bottom: 2rem; }
+#progressBar { width: 100%; max-width: 500px; accent-color: var(--primary-color); }
+.ffmpeg-log {
+    background: #000;
+    color: #0f0;
+    font-family: monospace;
+    font-size: 0.8rem;
+    width: 100%;
+    max-width: 600px;
+    height: 200px;
+    overflow-y: scroll;
+    border: 1px solid #333;
+    padding: 0.5rem;
+    text-align: left;
+    white-space: pre-wrap;
+    margin-top: 1rem;
+}
+#downloadArea { margin-top: 2rem; }
+
+/* Responsive Desktop Layout */
+@media (min-width: 900px) {
+    .editor-layout {
+        grid-template-columns: 2fr 1fr;
+        height: calc(100vh - 2rem);
+    }
+    .video-panel {
+        display: flex;
+        flex-direction: column;
+    }
+    #videoContainer {
+        flex-grow: 1;
+    }
+    .settings-panel {
+        overflow-y: auto;
+        padding-right: 1rem;
+    }
+}
